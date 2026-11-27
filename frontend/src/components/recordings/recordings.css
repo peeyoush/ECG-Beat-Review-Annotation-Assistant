@@ -1,0 +1,444 @@
+.recordings-page {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 38px 0 30px;
+    color: #302B31;
+}
+
+.recordings-page-heading {
+    margin-bottom: 24px;
+}
+
+.recordings-eyebrow {
+    display: inline-block;
+    color: #B5121B;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+}
+
+.recordings-page-heading h1 {
+    margin: 9px 0 8px;
+    color: #28242A;
+    font-size: clamp(1.65rem, 3vw, 2.2rem);
+    line-height: 1.2;
+}
+
+.recordings-page-heading p {
+    max-width: 690px;
+    margin: 0;
+    color: #77727C;
+    font-size: 0.92rem;
+    line-height: 1.65;
+}
+
+.record-search-card,
+.record-search-result {
+    border: 1px solid #F0D9DB;
+    border-radius: 17px;
+    background: #FFFFFF;
+    box-shadow: 0 10px 30px rgba(112, 31, 39, 0.045);
+}
+
+.record-search-card {
+    padding: 25px;
+}
+
+.record-search-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.record-search-icon,
+.record-result-success-icon,
+.record-result-summary-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    color: #B5121B;
+    background: #FFF0F1;
+}
+
+.record-search-icon {
+    width: 46px;
+    height: 46px;
+}
+
+.record-search-card-heading h2 {
+    margin: 0;
+    color: #302B31;
+    font-size: 1.05rem;
+}
+
+.record-search-card-heading p {
+    margin: 5px 0 0;
+    color: #77727C;
+    font-size: 0.8rem;
+}
+
+.record-search-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 13px;
+}
+
+.record-search-input-group {
+    display: grid;
+    min-width: 0;
+    gap: 8px;
+}
+
+.record-search-input-group > span {
+    color: #4E4850;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.record-search-input-group input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid #E9DADC;
+    border-radius: 10px;
+    outline: none;
+    color: #302B31;
+    background: #FFFEFE;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.84rem;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.record-search-input-group input:focus {
+    border-color: #C84A52;
+    box-shadow: 0 0 0 3px rgba(181, 18, 27, 0.09);
+}
+
+.record-search-input-group input::placeholder {
+    color: #B2A8AB;
+}
+
+.record-search-button,
+.record-view-results-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 48px;
+    padding: 0 19px;
+    border: 1px solid #B5121B;
+    border-radius: 10px;
+    color: #FFFFFF;
+    background: #B5121B;
+    font-size: 0.84rem;
+    font-weight: 750;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 150ms ease, transform 150ms ease;
+}
+
+.record-search-button:hover:not(:disabled),
+.record-view-results-button:hover {
+    background: #95101A;
+}
+
+.record-search-button:active:not(:disabled),
+.record-view-results-button:active {
+    transform: translateY(1px);
+}
+
+.record-search-button:disabled {
+    opacity: 0.58;
+    cursor: not-allowed;
+}
+
+.record-search-hint {
+    margin: 14px 0 0;
+    color: #827A82;
+    font-size: 0.75rem;
+    line-height: 1.55;
+}
+
+.record-search-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 14px 16px;
+    border: 1px solid #F2C9CC;
+    border-radius: 11px;
+    color: #9F1720;
+    background: #FFF6F6;
+    font-size: 0.84rem;
+    line-height: 1.5;
+}
+
+.record-search-error svg {
+    flex: 0 0 auto;
+    margin-top: 1px;
+}
+
+.record-search-result {
+    margin-top: 22px;
+    padding: 24px;
+}
+
+.record-search-result-heading,
+.record-search-result-title {
+    display: flex;
+    align-items: center;
+}
+
+.record-search-result-heading {
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 19px;
+    border-bottom: 1px solid #F2E6E7;
+}
+
+.record-search-result-title {
+    min-width: 0;
+    gap: 12px;
+}
+
+.record-result-success-icon {
+    width: 43px;
+    height: 43px;
+    color: #15804A;
+    background: #EAF7EF;
+}
+
+.record-search-result-title h2 {
+    margin: 4px 0 0;
+    color: #302B31;
+    font-size: 1.12rem;
+    overflow-wrap: anywhere;
+}
+
+.record-result-format {
+    flex: 0 0 auto;
+    padding: 6px 9px;
+    border-radius: 8px;
+    color: #6B5558;
+    background: #FFF3F3;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.record-result-id-block {
+    display: grid;
+    gap: 6px;
+    padding: 15px 0 19px;
+}
+
+.record-result-id-block > span,
+.record-result-metadata > div > span {
+    color: #817982;
+    font-size: 0.75rem;
+}
+
+.record-result-id-block code {
+    color: #4E4650;
+    font-size: 0.82rem;
+    overflow-wrap: anywhere;
+}
+
+.record-result-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.record-result-summary-item {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 11px;
+    padding: 15px 13px;
+    border: 1px solid #F1E1E2;
+    border-radius: 12px;
+    background: #FFFEFE;
+}
+
+.record-result-summary-icon {
+    width: 39px;
+    height: 39px;
+}
+
+.record-result-summary-item > div {
+    display: grid;
+    min-width: 0;
+    gap: 4px;
+}
+
+.record-result-summary-item > div > span {
+    color: #817982;
+    font-size: 0.72rem;
+}
+
+.record-result-summary-item strong {
+    color: #A20F19;
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.record-result-metadata {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 17px;
+    padding: 15px 0;
+    border-top: 1px solid #F2E6E7;
+    border-bottom: 1px solid #F2E6E7;
+}
+
+.record-result-metadata > div {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+}
+
+.record-result-metadata strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #403941;
+    font-size: 0.82rem;
+    overflow-wrap: anywhere;
+}
+
+.record-result-review {
+    margin-top: 18px;
+}
+
+.record-result-review-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.record-result-review-heading > div {
+    display: grid;
+    gap: 4px;
+}
+
+.record-result-review-heading strong {
+    color: #403941;
+    font-size: 0.84rem;
+}
+
+.record-result-review-heading span,
+.record-result-review > p {
+    color: #817982;
+    font-size: 0.75rem;
+}
+
+.record-result-review-heading > strong {
+    color: #A20F19;
+}
+
+.record-result-progress-track {
+    height: 9px;
+    margin-top: 11px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: #F5E8E9;
+}
+
+.record-result-progress-track > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: #B5121B;
+    transition: width 200ms ease;
+}
+
+.record-result-review > p {
+    margin: 8px 0 0;
+}
+
+.record-result-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 19px;
+}
+
+.recordings-disclaimer {
+    margin: 25px 0 0;
+    color: #8A838B;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.record-search-spinner {
+    animation: record-search-spin 1s linear infinite;
+}
+
+.record-search-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@keyframes record-search-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (max-width: 900px) {
+    .record-result-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 620px) {
+    .recordings-page {
+        width: min(100% - 30px, 540px);
+        padding-top: 26px;
+    }
+
+    .record-search-card,
+    .record-search-result {
+        padding: 17px;
+    }
+
+    .record-search-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .record-search-button {
+        width: 100%;
+    }
+
+    .record-search-result-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .record-result-metadata {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .record-result-actions,
+    .record-view-results-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 390px) {
+    .record-result-summary-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

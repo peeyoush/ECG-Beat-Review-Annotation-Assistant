@@ -1,0 +1,56 @@
+/* F9 responsive and accessibility refinements. */
+#root {
+    min-height: 100vh;
+}
+
+img,
+svg,
+canvas {
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+:where(a, button, input, select, textarea, [role="button"]):focus-visible {
+    outline: 3px solid rgba(181, 18, 27, 0.32);
+    outline-offset: 2px;
+}
+
+.app-route-loading {
+    display: grid;
+    min-height: 260px;
+    place-items: center;
+    padding: 24px;
+    color: #777782;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+@media (max-width: 720px) {
+    .site-header__inner {
+        min-width: 0;
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .site-footer__inner {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

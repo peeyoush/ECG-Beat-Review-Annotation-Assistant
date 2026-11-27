@@ -1,0 +1,1810 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ECG Beat Review API",
+    "description": "Educational ECG beat review and annotation assistance. Not for clinical use or diagnosis.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health",
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/classes": {
+      "get": {
+        "tags": [
+          "classes"
+        ],
+        "summary": "Get Classes",
+        "operationId": "get_classes_api_v1_classes_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClassCatalog"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/records": {
+      "post": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Create Record",
+        "operationId": "create_record_api_v1_records_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_create_record_api_v1_records_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordSummary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Content Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/records/{record_id}": {
+      "get": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Get Record",
+        "operationId": "get_record_api_v1_records__record_id__get",
+        "parameters": [
+          {
+            "name": "record_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Record Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordSummary"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Delete Record",
+        "operationId": "delete_record_endpoint_api_v1_records__record_id__delete",
+        "parameters": [
+          {
+            "name": "record_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Record Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/records/{record_id}/beats": {
+      "get": {
+        "tags": [
+          "beats"
+        ],
+        "summary": "List Beats",
+        "operationId": "list_beats_api_v1_records__record_id__beats_get",
+        "parameters": [
+          {
+            "name": "record_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Record Id"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "default": 200,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "time",
+                "confidence_asc",
+                "confidence_desc"
+              ],
+              "type": "string",
+              "default": "time",
+              "title": "Sort"
+            }
+          },
+          {
+            "name": "start_sec",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Start Sec"
+            }
+          },
+          {
+            "name": "end_sec",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "End Sec"
+            }
+          },
+          {
+            "name": "model_label",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "N",
+                    "S",
+                    "V",
+                    "F",
+                    "Q"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Model Label"
+            }
+          },
+          {
+            "name": "final_label",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "N",
+                    "S",
+                    "V",
+                    "F",
+                    "Q"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Final Label"
+            }
+          },
+          {
+            "name": "reviewed",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Reviewed"
+            }
+          },
+          {
+            "name": "low_confidence",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Low Confidence"
+            }
+          },
+          {
+            "name": "scored",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Scored"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BeatListResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/records/{record_id}/beats/{beat_id}": {
+      "patch": {
+        "tags": [
+          "beats"
+        ],
+        "summary": "Update Beat",
+        "operationId": "patch_beat_api_v1_records__record_id__beats__beat_id__patch",
+        "parameters": [
+          {
+            "name": "record_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Record Id"
+            }
+          },
+          {
+            "name": "beat_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Beat Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BeatUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BeatItem"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/records/{record_id}/signal": {
+      "get": {
+        "tags": [
+          "signal"
+        ],
+        "summary": "Get Signal",
+        "operationId": "get_signal_api_v1_records__record_id__signal_get",
+        "parameters": [
+          {
+            "name": "record_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Record Id"
+            }
+          },
+          {
+            "name": "start_sec",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0,
+              "title": "Start Sec"
+            }
+          },
+          {
+            "name": "end_sec",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "End Sec"
+            }
+          },
+          {
+            "name": "max_points",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 2,
+              "default": 4000,
+              "title": "Max Points"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignalResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/records/{record_id}/timeline": {
+      "get": {
+        "tags": [
+          "timeline"
+        ],
+        "summary": "Get Timeline",
+        "operationId": "get_record_timeline_api_v1_records__record_id__timeline_get",
+        "parameters": [
+          {
+            "name": "record_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Record Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimelineResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/records/{record_id}/export": {
+      "get": {
+        "tags": [
+          "export"
+        ],
+        "summary": "Export Record",
+        "operationId": "export_record_endpoint_api_v1_records__record_id__export_get",
+        "parameters": [
+          {
+            "name": "record_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Record Id"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "csv",
+                "json",
+                "physionet"
+              ],
+              "type": "string",
+              "default": "csv",
+              "title": "Format"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "501": {
+            "description": "PhysioNet export is not enabled; CSV/JSON export is available."
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/model-card": {
+      "get": {
+        "tags": [
+          "model-card"
+        ],
+        "summary": "Get Model Card",
+        "operationId": "get_model_card_api_v1_model_card_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelCardResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BeatItem": {
+        "properties": {
+          "beat_id": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Beat Id"
+          },
+          "sample_index": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Sample Index"
+          },
+          "time_sec": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Time Sec"
+          },
+          "scored": {
+            "type": "boolean",
+            "title": "Scored"
+          },
+          "model_label": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "N",
+                  "S",
+                  "V",
+                  "F",
+                  "Q"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Label"
+          },
+          "probabilities": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "propertyNames": {
+                  "enum": [
+                    "N",
+                    "S",
+                    "V",
+                    "F",
+                    "Q"
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Probabilities"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "low_confidence": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low Confidence"
+          },
+          "support_level": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "supported",
+                  "experimental",
+                  "unsupported"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Support Level"
+          },
+          "final_label": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "N",
+                  "S",
+                  "V",
+                  "F",
+                  "Q"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Final Label"
+          },
+          "label_source": {
+            "type": "string",
+            "enum": [
+              "model",
+              "human",
+              "unlabelled"
+            ],
+            "title": "Label Source"
+          },
+          "reviewed": {
+            "type": "boolean",
+            "title": "Reviewed"
+          },
+          "pre_rr_sec": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pre Rr Sec"
+          },
+          "post_rr_sec": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Post Rr Sec"
+          },
+          "qc_flags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Qc Flags"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "beat_id",
+          "sample_index",
+          "time_sec",
+          "scored",
+          "label_source",
+          "reviewed"
+        ],
+        "title": "BeatItem"
+      },
+      "BeatListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/BeatItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Offset"
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Limit"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "offset",
+          "limit"
+        ],
+        "title": "BeatListResponse"
+      },
+      "BeatUpdateRequest": {
+        "properties": {
+          "final_label": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "N",
+                  "S",
+                  "V",
+                  "F",
+                  "Q"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Final Label"
+          },
+          "reviewed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "BeatUpdateRequest"
+      },
+      "Body_create_record_api_v1_records_post": {
+        "properties": {
+          "signal_file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "Signal File",
+            "description": "ECG signal CSV file"
+          },
+          "annotation_file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "Annotation File",
+            "description": "Beat annotation text file"
+          },
+          "format_hint": {
+            "type": "string",
+            "const": "csv",
+            "title": "Format Hint",
+            "default": "csv"
+          },
+          "lead_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lead Name"
+          },
+          "sampling_rate_hz": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sampling Rate Hz"
+          },
+          "allow_unvalidated_lead": {
+            "type": "boolean",
+            "title": "Allow Unvalidated Lead",
+            "default": false
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "signal_file",
+          "annotation_file"
+        ],
+        "title": "Body_create_record_api_v1_records_post"
+      },
+      "ClassCatalog": {
+        "properties": {
+          "class_order": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "N",
+                "S",
+                "V",
+                "F",
+                "Q"
+              ]
+            },
+            "type": "array",
+            "maxItems": 5,
+            "minItems": 5,
+            "title": "Class Order"
+          },
+          "classes": {
+            "items": {
+              "$ref": "#/components/schemas/ClassInfo"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "minItems": 5,
+            "title": "Classes"
+          },
+          "notice": {
+            "type": "string",
+            "title": "Notice"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "class_order",
+          "classes",
+          "notice"
+        ],
+        "title": "ClassCatalog"
+      },
+      "ClassInfo": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "N",
+              "S",
+              "V",
+              "F",
+              "Q"
+            ],
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "support_level": {
+            "type": "string",
+            "enum": [
+              "supported",
+              "experimental",
+              "unsupported"
+            ],
+            "title": "Support Level"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "name",
+          "support_level",
+          "description"
+        ],
+        "title": "ClassInfo"
+      },
+      "ErrorBody": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "UNSUPPORTED_FORMAT",
+              "MISSING_ANNOTATIONS",
+              "SIGNAL_TOO_SHORT",
+              "UNSUPPORTED_LEAD",
+              "UNSUPPORTED_SAMPLING_RATE",
+              "ANNOTATION_MISMATCH",
+              "FILE_TOO_LARGE",
+              "INVALID_REQUEST",
+              "RECORD_NOT_FOUND",
+              "BEAT_NOT_FOUND",
+              "MODEL_NOT_LOADED",
+              "INTERNAL_ERROR"
+            ],
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "details": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Details"
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "request_id"
+        ],
+        "title": "ErrorBody"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          },
+          "api_version": {
+            "type": "string",
+            "title": "Api Version"
+          },
+          "time_utc": {
+            "type": "string",
+            "title": "Time Utc"
+          },
+          "model": {
+            "$ref": "#/components/schemas/ModelRuntimeInfo"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "api_version",
+          "time_utc",
+          "model"
+        ],
+        "title": "HealthResponse"
+      },
+      "HeartRateRange": {
+        "properties": {
+          "min_bpm": {
+            "type": "number",
+            "title": "Min Bpm"
+          },
+          "max_bpm": {
+            "type": "number",
+            "title": "Max Bpm"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "min_bpm",
+          "max_bpm"
+        ],
+        "title": "HeartRateRange"
+      },
+      "ModelCardResponse": {
+        "properties": {
+          "evaluation": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evaluation"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ModelCardResponse",
+        "description": "Model card is loaded from model_artifacts/model_card.json at B7.\n\nBefore that artifact is supplied, evaluation must remain null. The schema\npermits the final evaluation document to evolve without hard-coding metrics."
+      },
+      "ModelRuntimeInfo": {
+        "properties": {
+          "loaded": {
+            "type": "boolean",
+            "title": "Loaded"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          },
+          "is_stub": {
+            "type": "boolean",
+            "title": "Is Stub"
+          },
+          "calibrated": {
+            "type": "boolean",
+            "title": "Calibrated"
+          },
+          "confidence_threshold": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence Threshold"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "loaded",
+          "is_stub",
+          "calibrated"
+        ],
+        "title": "ModelRuntimeInfo"
+      },
+      "RecordSummary": {
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Record Id"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expires At"
+          },
+          "source_format": {
+            "type": "string",
+            "const": "csv",
+            "title": "Source Format"
+          },
+          "original_sampling_rate_hz": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Original Sampling Rate Hz"
+          },
+          "model_sampling_rate_hz": {
+            "type": "integer",
+            "const": 360,
+            "title": "Model Sampling Rate Hz",
+            "default": 360
+          },
+          "resampled": {
+            "type": "boolean",
+            "title": "Resampled"
+          },
+          "duration_sec": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Duration Sec"
+          },
+          "n_samples": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "N Samples"
+          },
+          "lead_used": {
+            "type": "string",
+            "title": "Lead Used"
+          },
+          "lead_validated": {
+            "type": "boolean",
+            "title": "Lead Validated"
+          },
+          "n_beats": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "N Beats"
+          },
+          "n_beats_scored": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "N Beats Scored"
+          },
+          "n_beats_unscored": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "N Beats Unscored"
+          },
+          "mean_heart_rate_bpm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Heart Rate Bpm"
+          },
+          "heart_rate_range_bpm": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HeartRateRange"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "class_counts_predicted": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "enum": [
+                "N",
+                "S",
+                "V",
+                "F",
+                "Q"
+              ]
+            },
+            "type": "object",
+            "title": "Class Counts Predicted"
+          },
+          "class_percent_estimated": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "propertyNames": {
+              "enum": [
+                "N",
+                "S",
+                "V",
+                "F",
+                "Q"
+              ]
+            },
+            "type": "object",
+            "title": "Class Percent Estimated"
+          },
+          "review_progress": {
+            "$ref": "#/components/schemas/ReviewProgress"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/WarningItem"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
+          "model_is_stub": {
+            "type": "boolean",
+            "title": "Model Is Stub"
+          },
+          "model_calibrated": {
+            "type": "boolean",
+            "title": "Model Calibrated"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "record_id",
+          "display_name",
+          "created_at",
+          "expires_at",
+          "source_format",
+          "original_sampling_rate_hz",
+          "resampled",
+          "duration_sec",
+          "n_samples",
+          "lead_used",
+          "lead_validated",
+          "n_beats",
+          "n_beats_scored",
+          "n_beats_unscored",
+          "class_counts_predicted",
+          "class_percent_estimated",
+          "review_progress",
+          "warnings",
+          "model_is_stub",
+          "model_calibrated"
+        ],
+        "title": "RecordSummary"
+      },
+      "ReviewProgress": {
+        "properties": {
+          "reviewed": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Reviewed"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total"
+          },
+          "corrected": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Corrected"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "reviewed",
+          "total",
+          "corrected"
+        ],
+        "title": "ReviewProgress"
+      },
+      "SignalResponse": {
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Record Id"
+          },
+          "start_sec": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Start Sec"
+          },
+          "end_sec": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "End Sec"
+          },
+          "sampling_rate": {
+            "type": "integer",
+            "const": 360,
+            "title": "Sampling Rate",
+            "default": 360
+          },
+          "lead": {
+            "type": "string",
+            "title": "Lead"
+          },
+          "y_unit": {
+            "type": "string",
+            "title": "Y Unit"
+          },
+          "n_points": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "N Points"
+          },
+          "downsampled": {
+            "type": "boolean",
+            "title": "Downsampled"
+          },
+          "t": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "T"
+          },
+          "v": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "V"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "record_id",
+          "start_sec",
+          "end_sec",
+          "lead",
+          "y_unit",
+          "n_points",
+          "downsampled",
+          "t",
+          "v"
+        ],
+        "title": "SignalResponse"
+      },
+      "TimelineBin": {
+        "properties": {
+          "start_sec": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Start Sec"
+          },
+          "end_sec": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "End Sec"
+          },
+          "counts_by_final_label": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "enum": [
+                "N",
+                "S",
+                "V",
+                "F",
+                "Q"
+              ]
+            },
+            "type": "object",
+            "title": "Counts By Final Label"
+          },
+          "total_beats": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total Beats"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "start_sec",
+          "end_sec",
+          "counts_by_final_label",
+          "total_beats"
+        ],
+        "title": "TimelineBin"
+      },
+      "TimelineResponse": {
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Record Id"
+          },
+          "bin_size_sec": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Bin Size Sec"
+          },
+          "bins": {
+            "items": {
+              "$ref": "#/components/schemas/TimelineBin"
+            },
+            "type": "array",
+            "title": "Bins"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "record_id",
+          "bin_size_sec",
+          "bins"
+        ],
+        "title": "TimelineResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "WarningItem": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "STUB_MODEL",
+              "LEAD_NOT_VALIDATED",
+              "RESAMPLED_TO_360HZ",
+              "UNKNOWN_ANNOTATION_SYMBOLS",
+              "BEATS_NOT_SCORED_EDGE",
+              "RR_INTERVALS_MASKED",
+              "NOISY_SEGMENTS_MARKED",
+              "MODEL_NOT_CALIBRATED"
+            ],
+            "title": "Code"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "info",
+              "warning",
+              "critical"
+            ],
+            "title": "Severity"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "severity",
+          "message"
+        ],
+        "title": "WarningItem"
+      }
+    }
+  }
+}

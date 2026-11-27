@@ -1,0 +1,101 @@
+{
+  "phase": "M7 \u2014 FINAL MODEL FREEZE",
+  "final_pipeline_file": "m7_final_ecg_pipeline.joblib",
+  "inference_module_file": "m7_inference.py",
+  "base_model": "M2 Version A \u2014 unweighted RandomForestClassifier",
+  "features": [
+    "d1_mean",
+    "d1_std",
+    "d1_max",
+    "d1_min",
+    "d1_abs_mean",
+    "d1_energy",
+    "d2_std",
+    "d2_abs_mean",
+    "normalized_median",
+    "normalized_IQR",
+    "normalized_q25",
+    "normalized_q75",
+    "pre_RR",
+    "post_RR",
+    "mean_previous_10_RR",
+    "pre_RR_div_mean_previous_10_RR",
+    "post_RR_div_pre_RR"
+  ],
+  "feature_count": 17,
+  "class_order": [
+    "N",
+    "S",
+    "V",
+    "F",
+    "Q"
+  ],
+  "training_beats": 105047,
+  "training_records": 46,
+  "training_people": 45,
+  "class_counts": {
+    "N": 90341,
+    "S": 2781,
+    "V": 7229,
+    "F": 802,
+    "Q": 3894
+  },
+  "split_fingerprint": "5a07f73452ca78af0b212db5e9f060fc4fcc66f49374c2462249189b847440d9",
+  "splits_regenerated": false,
+  "demo_person_holdout_available": false,
+  "demo_person_evaluation": "NOT AVAILABLE: all 45 people are in the saved M0 development/CV split set; no separately designated demo holdout list was supplied.",
+  "random_forest": {
+    "n_estimators": 200,
+    "max_features": "log2",
+    "min_samples_split": 2,
+    "min_samples_leaf": 1,
+    "random_state": 42,
+    "class_weight": null,
+    "n_jobs": -1
+  },
+  "calibration_method": "isotonic",
+  "calibration_fit_source": "mean of five repeated saved M2 Version A OOF probability vectors per beat; each vector was generated with that beat's person held out",
+  "calibration_tradeoff": "Isotonic has best reported log loss and macro classwise ECE; its multiclass Brier and top-label ECE are worse than uncalibrated. M6 calibrated-argmax Macro-F1 is 0.405207. The deployed app policy keeps RF labels and uses calibrated probabilities for confidence/review; calibration disagreement is mandatory review.",
+  "confidence_policy": {
+    "target_predicted_class_precision": 0.8,
+    "minimum_support": 30,
+    "threshold_grid": [
+      0.05,
+      1.0,
+      0.01
+    ],
+    "class_F": "always flag as not supported / experimental",
+    "calibration_disagreement": "always flag for human review",
+    "clinical_threshold": false
+  },
+  "rr_policy": {
+    "sampling_rate_hz": 360.0,
+    "interval_source": "full annotated beat sequence per record",
+    "mask_symbols": [
+      "~",
+      "|",
+      "!",
+      "[",
+      "]"
+    ],
+    "keep_symbols": [
+      "x",
+      "+",
+      "\""
+    ],
+    "first_pre_RR": "NaN",
+    "last_post_RR": "NaN",
+    "mean_previous_10_RR": "mean of valid intervals among preceding 10, requiring at least 5",
+    "clipping": "none",
+    "imputation": "none; native Random Forest NaN handling"
+  },
+  "evaluation_source": "Saved M2 Version A OOF predictions across 5 person-grouped repeats; M6 nested OOF calibration evaluation where available.",
+  "not_a_diagnostic_tool": true,
+  "software_versions": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.6.1",
+    "joblib": "1.6.0"
+  }
+}

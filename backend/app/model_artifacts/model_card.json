@@ -1,0 +1,89 @@
+{
+  "evaluation": {
+    "model_name": "M2 Version A — unweighted RandomForestClassifier",
+    "base_model": {
+      "type": "RandomForestClassifier",
+      "n_estimators": 200,
+      "max_features": "log2",
+      "class_weight": null,
+      "random_state": 42
+    },
+    "feature_count": 17,
+    "class_order": [
+      "N",
+      "S",
+      "V",
+      "F",
+      "Q"
+    ],
+    "headline_metrics": {
+      "macro_f1_5_class": 0.501716,
+      "macro_f1_4_class_n_s_v_q": 0.625019,
+      "balanced_accuracy_5_class": 0.504764,
+      "accuracy": 0.910155
+    },
+    "evaluation_protocol": {
+      "method": "Repeated person-grouped 5-fold cross-validation, 5 repeats",
+      "split_fingerprint": "5a07f73452ca78af0b212db5e9f060fc4fcc66f49374c2462249189b847440d9",
+      "evaluation_scope": "Saved out-of-fold predictions across the 45 development people",
+      "independent_demo_person_holdout_available": false
+    },
+    "development_data": {
+      "dataset": "MIT-BIH Arrhythmia Database (Kaggle copy)",
+      "records": 46,
+      "people": 45,
+      "model_beats": 105047,
+      "sampling_rate_hz": 360,
+      "lead": "MLII",
+      "window_samples": 201,
+      "class_counts": {
+        "N": 90341,
+        "S": 2781,
+        "V": 7229,
+        "F": 802,
+        "Q": 3894
+      }
+    },
+    "calibration": {
+      "method": "One-vs-rest isotonic calibration",
+      "purpose": "Confidence and human-review support only; does not change the Random Forest predicted label",
+      "calibrated_argmax_macro_f1_5_class": 0.405207,
+      "log_loss": 0.416667,
+      "multiclass_brier": 0.147247,
+      "macro_classwise_ece": 0.012568,
+      "top_label_ece": 0.02439
+    },
+    "confidence_review_policy": {
+      "thresholds_by_predicted_class": {
+        "N": 0.05,
+        "S": 0.66,
+        "V": 0.33,
+        "F": 1.01,
+        "Q": 0.05
+      },
+      "class_f_always_flagged": true,
+      "calibration_top_class_disagreement_always_flagged": true,
+      "below_class_threshold_flagged": true,
+      "clinical_threshold": false,
+      "threshold_target_precision": 0.8,
+      "minimum_threshold_support": 30
+    },
+    "class_limitations": {
+      "S": "Weak class; mean per-class F1 is 0.198.",
+      "Q": "Mostly paced/unclassifiable and concentrated in very few people; human review is required.",
+      "F": "Unsupported/reliability limitation; always flagged. Two people account for 91.5% of development F beats."
+    },
+    "input_limitations": [
+      "360 Hz MLII signal only under the frozen training setup.",
+      "201-sample windows are centred on supplied expert beat annotations.",
+      "The model does not independently detect R peaks or discover unannotated beats.",
+      "RR features require the complete annotated beat sequence and Version A marker masking.",
+      "Generalization to other leads, devices, populations, databases, or sampling rates is not established."
+    ],
+    "intended_use": "Educational ECG viewing aid and human-led beat annotation/review workflow. Human reviewer makes all final annotation decisions.",
+    "independent_demo_person_holdout_available": false,
+    "holdout_note": "No independent demo-person holdout was recorded; no independent demo-person evaluation is claimed.",
+    "not_a_diagnostic_tool": true,
+    "notice": "Not for diagnosis, treatment decisions, or autonomous clinical decisions."
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "class_order": [
+    "N",
+    "S",
+    "V",
+    "F",
+    "Q"
+  ],
+  "classes": [
+    {
+      "code": "N",
+      "name": "Normal and bundle-branch beat group",
+      "support_level": "supported",
+      "description": "Normal and the mapped bundle-branch / supraventricular escape symbols."
+    },
+    {
+      "code": "S",
+      "name": "Supraventricular ectopic beat group",
+      "support_level": "experimental",
+      "description": "Mapped supraventricular ectopic beat symbols."
+    },
+    {
+      "code": "V",
+      "name": "Ventricular ectopic beat group",
+      "support_level": "supported",
+      "description": "Mapped ventricular ectopic beat symbols."
+    },
+    {
+      "code": "F",
+      "name": "Fusion beat group",
+      "support_level": "unsupported",
+      "description": "Fusion of ventricular and normal beat symbols; limited independent-patient representation."
+    },
+    {
+      "code": "Q",
+      "name": "Unknown / paced beat group",
+      "support_level": "experimental",
+      "description": "Unclassifiable or paced beat symbols; performance depends heavily on paced-record representation."
+    }
+  ],
+  "notice": "Educational and annotation assistance only. Not for clinical use or diagnosis. Class explanations require clinician verification before public demonstration."
+}

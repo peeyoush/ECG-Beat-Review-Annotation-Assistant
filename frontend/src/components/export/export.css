@@ -1,0 +1,124 @@
+.export-panel {
+    display: grid;
+    gap: 15px;
+}
+
+.export-panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.export-panel-heading h2 {
+    margin: 0;
+    color: #29252B;
+    font-size: 1rem;
+    font-weight: 750;
+}
+
+.export-panel-heading p {
+    margin: 6px 0 0;
+    color: #777782;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.export-panel-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 12px;
+    color: #A20F19;
+    background: #FCEDEE;
+}
+
+.export-panel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.export-download-button {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid #EBC6C8;
+    border-radius: 9px;
+    color: #A20F19;
+    background: #FFFFFF;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 750;
+    transition: background 150ms ease, border-color 150ms ease;
+}
+
+.export-download-button:hover:not(:disabled) {
+    border-color: #C85A60;
+    background: #FFF3F3;
+}
+
+.export-download-button-primary {
+    border-color: #B5121B;
+    color: #FFFFFF;
+    background: #B5121B;
+}
+
+.export-download-button-primary:hover:not(:disabled) {
+    border-color: #94101A;
+    background: #94101A;
+}
+
+.export-download-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.62;
+}
+
+.export-panel-note {
+    margin: 0;
+    color: #777782;
+    font-size: 0.73rem;
+    line-height: 1.5;
+}
+
+.export-feedback {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    line-height: 1.45;
+}
+
+.export-feedback-success {
+    color: #147A43;
+    background: #E8F7EE;
+}
+
+.export-feedback-error {
+    color: #A20F19;
+    background: #FFF0F0;
+}
+
+.export-spinner {
+    animation: export-spin 1s linear infinite;
+}
+
+@keyframes export-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (max-width: 600px) {
+    .export-panel-actions {
+        flex-direction: column;
+    }
+
+    .export-download-button {
+        width: 100%;
+    }
+}

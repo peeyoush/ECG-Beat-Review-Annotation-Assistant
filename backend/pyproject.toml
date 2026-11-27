@@ -1,0 +1,13 @@
+[project]
+name = "ecg-beat-review-backend"
+version = "1.0.0"
+requires-python = ">=3.13,<3.14"
+description = "FastAPI backend for educational ECG beat review and annotation assistance"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"

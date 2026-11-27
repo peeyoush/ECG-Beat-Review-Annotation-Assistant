@@ -1,0 +1,4 @@
+{
+  "status": "pending_contract_verification",
+  "description": "Do not enable WFDB .atr export until the exact symbol mapping and round-trip behavior are verified."
+}
